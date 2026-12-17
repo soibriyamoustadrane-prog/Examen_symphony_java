@@ -40,4 +40,16 @@ class ReservationRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+// src/Repository/ReservationRepository.php
+use Doctrine\ORM\Tools\Pagination\Paginator;
+public function findPaginated(int $page = 1, int $limit = 3): Paginator
+{
+    $query = $this->createQueryBuilder('r')
+        ->orderBy('r.dateDebut', 'ASC')
+        ->setFirstResult(($page - 1) * $limit)
+        ->setMaxResults($limit)
+        ->getQuery();
+
+    return new Paginator($query);
+}
 }
